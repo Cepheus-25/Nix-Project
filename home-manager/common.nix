@@ -3,9 +3,7 @@
 imports = [
    inputs.nixvim.homeModules.nixvim
   ];
-  home.username = "name";
-  home.homeDirectory = "/home/name";
- 
+
   home.stateVersion = "26.11";
 
   # Let Home Manager install and manage itself.
