@@ -36,7 +36,7 @@ services={
                 package = pkgs.wpaperd;
 };
 
-}
+};
 
 programs ={
         wofi ={
