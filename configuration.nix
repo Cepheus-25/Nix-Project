@@ -10,6 +10,7 @@
 {
   # You can import other NixOS modules here
   imports = [
+    ./hardware-configuration.nix
     ./modules/audio.nix
     ./modules/battery.nix
     ./modules/boot.nix
@@ -29,7 +30,7 @@
   nix = {
     settings = {
       # Enable flakes and new 'nix' command
-      experimental-features = "nix-command flakes";
+      experimental-features = ["nix-command" "flakes"];
     };
     channel.enable = false;
   };
@@ -40,19 +41,24 @@
       initialPassword = "2222";
       isNormalUser = true;
       home = "/home/Leo";
-      extraGroups = ["wheel networkmanager docker"];
+      extraGroups = ["wheel" "networkmanager" "docker"];
     };
     Pheonix
         ={
         initialPassword = "2222";
       isNormalUser = true;
-      home = "/home/Leo";
-      extraGroups = ["networkmanager docker"];
+      home = "/home/Pheonix";
+      extraGroups = ["networkmanager" "docker"];
     };
 };
   environment.systemPackages = [
-    pkgs.sbctl
-  ];
+  pkgs.sbctl
+  pkgss.git
+];
+  services.displayManager.sddm ={
+  enable = true;
+  wayland.enable = true;
+  };
   programs.hyprland.withUWSM = true;
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
