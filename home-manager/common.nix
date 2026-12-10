@@ -1,9 +1,5 @@
 { config, pkgs, ... }:
 {  
-imports = [
-   inputs.nixvim.homeModules.nixvim
-  ];
-
   home.stateVersion = "26.11";
 
   # Let Home Manager install and manage itself.
@@ -17,15 +13,7 @@ home.packages =[
     pkgs.ranger
 ];
   qt.enable = true;
-  wayland.windowManager.hyprland={
-        package = pkgs.hyprland;
-        systemd.enable = false;
-        xwayland.enable = true;
-};
   programs.nixvim.enable = true;
-  home.pointerCursor.hyprcursor.enable = true;
-homeModules.nixvim = true
-
 services ={
         kdeconnect={
                 enable = true;
@@ -35,27 +23,29 @@ services ={
         clipse={
                 enable = true;
                 package = pkgs.clipse;
+	};
         hyprpolkitagent={
                 enable = true;
-                package = pkgs.hyprpolitagent
+                package = pkgs.hyprpolkitagent;
         };
-};
         wl-clip-persist = {
                 enable = true;
                 package = pkgs.wl-clip-persist;
-};
+	};
         mako ={
                 enable = true;
                 package = pkgs.mako;
+	};
 };
-program ={
-        waybar={
+
+programs ={
+	waybar={
                 enable = true;
                 package = pkgs.waybar;
-};
-        obs-studio={
+	};
+	obs-studio={
                 enable = true;
                 package = pkgs.obs-studio;
-};
+	};
 };
 }
