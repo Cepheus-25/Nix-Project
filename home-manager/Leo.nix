@@ -18,8 +18,13 @@
   
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
-home.packeges= [pkgs.proton-vpn-cli
+home.packages= [pkgs.proton-vpn-cli
 ];
+wayland.windowManager.hyprland ={
+	enable = true; 
+	package = pkgs.hyprland;
+	systemd.enable = true;
+	};
 services ={
         hypridle={
                 enable = true;
@@ -55,14 +60,9 @@ programs={
                 package = pkgs.hyprtoolkit;
                 enable = true;
 };
-        hyprlock = {
-                enable = true;
-                package = pkgs.hyprlock;
-};
         hyprland-qt-support={
                 enable = true;
                 package = pkgs.hyprland-qt-support;
 };
 };
 }
-
