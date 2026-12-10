@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     home-manager= {
                    url = "github:nix-community/home-manager";
                    inputs.nixpkgs.follows = "nixpkgs";
@@ -14,28 +14,26 @@
                 url = "github:nix-community/nixvim";
 };
    };
-  outputs = inputs@{ self,  nixpkgs , disko, nix-unstable, ...}: 
+  outputs = inputs@{ self,  nixpkgs , disko, nix-unstable, home-manager, nixvim, ...}: 
 {
     nixosConfigurations.Andromeda = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [ ./configuration.nix 
-                 disko.nixosModules.disko];
-    };
-        homeConfigurations={
-                Leo={
-                        home-manager.lib.homeManagerConfiguration ={
-                                pkgs = nixpkgs.legacyPackages.x86_64-linux;
-                                extraSpecialArgs = { inherit inputs; };
-                                modules = [ ./home-manager/Leo.nix ./home-manager/common.nix ];
+                 disko.nixosModules.disko
+		home-manager.nixosModules.home-manager
+       { home-manager
+		={
+		useGlobalPkgs = true; 
+		useUserPackages = false; 
+		extraSpecialArgs = {inherit inputs;};
+		sharedModules =  [./home-manager/common.nix nixvim.homeModules.nixvim];
+		users={
+               		Leo.imports = [ ./home-manager/Leo.nix];
+               		Pheonix.imports = [ ./home-manager/Pheonix.nix ];
                         };
                 };
-                Pheonix={
-                        home-manager.lib.homeManagerConfiguration ={
-                                pkgs = nixpkgs.legacyPackages.x86_64-linux;
-                                extraSpecialArgs = { inherit inputs; };
-                                modules = [ ./home-manager/Pheonix.nix ./home-manager/common.nix ];
-                        };
-                };
-        };
+        }
+];
+};
 };
 }
