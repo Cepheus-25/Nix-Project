@@ -23,7 +23,6 @@ home.packages= [pkgs.proton-vpn-cli
 wayland.windowManager.hyprland ={
 	enable = true; 
 	package = pkgs.hyprland;
-	systemd.enable = true;
 	};
 services ={
         hypridle={
