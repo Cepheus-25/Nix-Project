@@ -53,11 +53,10 @@
 };
   environment.systemPackages = [
   pkgs.sbctl
-  pkgss.git
+  pkgs.git
 ];
-  services.displayManager.sddm ={
+  services.displayManager.regreet ={
   enable = true;
-  wayland.enable = true;
   };
   programs.hyprland.withUWSM = true;
 
