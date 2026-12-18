@@ -6,8 +6,8 @@ hardware.keyboard.qmk.enable = true;
 
 #This is for the keyboard layout setting
 services.xserver.xkb = {
-  layout = "us,ru";
-  variant = "workman,";
+  layout = "us ";
+  variant = " ";
   options = "grp:win_space_toggle";
 };
 
